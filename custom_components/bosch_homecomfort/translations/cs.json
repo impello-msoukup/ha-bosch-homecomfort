@@ -1,0 +1,256 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Připojení k Bosch Home Comfort",
+        "description": "Na [portálu Bosch pro vývojáře]({api_keys_url}) vytvořte API klíč. Přihlaste se stejným účtem SingleKey ID jako v mobilní aplikaci.",
+        "data": {
+          "api_key": "API klíč"
+        },
+        "data_description": {
+          "api_key": "Klíč se při vytvoření zobrazí jen jednou. Stačí klíč jen pro čtení."
+        }
+      },
+      "gateway": {
+        "title": "Výběr brány",
+        "data": {
+          "gateway_id": "Brána"
+        },
+        "data_description": {
+          "gateway_id": "Další bránu přidáte novým nastavením integrace."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Výměna API klíče",
+        "description": "API už klíč nepřijímá, nejspíš vypršela jeho platnost. Vytvořte nový na [portálu Bosch pro vývojáře]({api_keys_url}).",
+        "data": {
+          "api_key": "API klíč"
+        },
+        "data_description": {
+          "api_key": "Klíč se při vytvoření zobrazí jen jednou. Stačí klíč jen pro čtení."
+        }
+      },
+      "reconfigure": {
+        "title": "Výměna API klíče",
+        "description": "Nový klíč vytvoříte na [portálu Bosch pro vývojáře]({api_keys_url}). Entity i jejich historie zůstanou zachované.",
+        "data": {
+          "api_key": "API klíč"
+        },
+        "data_description": {
+          "api_key": "Klíč se při vytvoření zobrazí jen jednou. Stačí klíč jen pro čtení."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "K API Bosch se nepodařilo připojit. Zkuste to později.",
+      "invalid_auth": "API klíč je neplatný nebo vypršela jeho platnost.",
+      "no_gateway": "Účet tohoto klíče nemá žádnou podporovanou bránu (K30 nebo K40).",
+      "rate_limit": "Limit požadavků je vyčerpaný. Zkuste to později.",
+      "unknown": "Neočekávaná chyba",
+      "wrong_account": "Tento klíč patří k účtu, ve kterém není dříve nastavená brána."
+    },
+    "abort": {
+      "already_configured": "Brána už je nastavená.",
+      "reauth_successful": "API klíč byl vyměněn.",
+      "reconfigure_successful": "API klíč byl vyměněn."
+    }
+  },
+  "device": {
+    "heat_pump": {
+      "name": "Tepelné čerpadlo"
+    },
+    "heating_system": {
+      "name": "Topný systém"
+    },
+    "heating_circuit": {
+      "name": "Topný okruh {number}"
+    },
+    "dhw_circuit": {
+      "name": "Teplá voda {number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "extra_hot_water": {
+        "name": "Jednorázový ohřev"
+      }
+    },
+    "sensor": {
+      "outdoor_temperature": {
+        "name": "Venkovní teplota"
+      },
+      "supply_temperature": {
+        "name": "Výstupní teplota"
+      },
+      "supply_setpoint": {
+        "name": "Požadovaná výstupní teplota"
+      },
+      "return_temperature": {
+        "name": "Teplota zpátečky"
+      },
+      "heat_demand": {
+        "name": "Potřeba tepla",
+        "state": {
+          "none": "Žádná",
+          "ch": "Topení",
+          "dhw": "Teplá voda",
+          "ch_dhw": "Topení a teplá voda",
+          "frost": "Ochrana proti mrazu"
+        }
+      },
+      "compressor_status": {
+        "name": "Stav kompresoru",
+        "state": {
+          "off": "Vypnuto",
+          "heating": "Topení",
+          "dhw": "Teplá voda",
+          "pool": "Bazén",
+          "pool_heat": "Bazén a topení",
+          "defrost": "Odmrazování",
+          "alarm": "Porucha",
+          "cooling": "Chlazení"
+        }
+      },
+      "compressor_speed": {
+        "name": "Otáčky kompresoru"
+      },
+      "compressor_power": {
+        "name": "Příkon kompresoru"
+      },
+      "electric_heater_status": {
+        "name": "Stav elektrického ohřevu",
+        "state": {
+          "off": "Vypnuto",
+          "heating": "Topení",
+          "dhw": "Teplá voda",
+          "pool": "Bazén",
+          "pool_heat": "Bazén a topení",
+          "defrost": "Odmrazování",
+          "alarm": "Porucha"
+        }
+      },
+      "electric_heater_power": {
+        "name": "Příkon elektrického ohřevu"
+      },
+      "active_faults": {
+        "name": "Aktivní poruchy",
+        "unit_of_measurement": "poruch"
+      },
+      "room_setpoint": {
+        "name": "Požadovaná teplota v místnosti"
+      },
+      "room_temperature": {
+        "name": "Teplota v místnosti"
+      },
+      "heating_mode": {
+        "name": "Režim",
+        "state": {
+          "auto": "Automaticky",
+          "manual": "Ručně"
+        }
+      },
+      "season": {
+        "name": "Sezóna",
+        "state": {
+          "forced": "Topení",
+          "off": "Léto",
+          "cooling": "Chlazení"
+        }
+      },
+      "dhw_temperature": {
+        "name": "Teplota"
+      },
+      "dhw_setpoint": {
+        "name": "Požadovaná teplota"
+      },
+      "dhw_mode": {
+        "name": "Režim",
+        "state": {
+          "off": "Vypnuto",
+          "low": "Eco",
+          "high": "Komfort",
+          "ownprogram": "Vlastní program",
+          "eco": "Eco+"
+        }
+      },
+      "compressor_energy": {
+        "name": "Spotřeba kompresoru"
+      },
+      "compressor_energy_heating": {
+        "name": "Spotřeba kompresoru na topení"
+      },
+      "compressor_energy_dhw": {
+        "name": "Spotřeba kompresoru na teplou vodu"
+      },
+      "electric_heater_energy": {
+        "name": "Spotřeba elektrického ohřevu"
+      },
+      "heat_produced": {
+        "name": "Vyrobené teplo"
+      },
+      "heat_produced_heating": {
+        "name": "Vyrobené teplo na topení"
+      },
+      "heat_produced_dhw": {
+        "name": "Vyrobené teplo na teplou vodu"
+      },
+      "performance_factor": {
+        "name": "Topný faktor"
+      },
+      "compressor_starts": {
+        "name": "Starty kompresoru",
+        "unit_of_measurement": "startů"
+      },
+      "compressor_hours": {
+        "name": "Provozní doba kompresoru"
+      },
+      "condenser_temperature": {
+        "name": "Teplota na výstupu kondenzátoru"
+      },
+      "compressor_temperature": {
+        "name": "Teplota kompresoru"
+      },
+      "hot_gas_temperature": {
+        "name": "Teplota horkého plynu"
+      },
+      "suction_gas_temperature": {
+        "name": "Teplota nasávaného plynu"
+      },
+      "liquid_line_temperature": {
+        "name": "Teplota kapalinového potrubí"
+      },
+      "high_pressure_temperature": {
+        "name": "Teplota na vysokotlaké straně"
+      },
+      "low_pressure_temperature": {
+        "name": "Teplota na nízkotlaké straně"
+      },
+      "evaporator_temperature": {
+        "name": "Teplota výparníku"
+      },
+      "cylinder_temperature": {
+        "name": "Teplota zásobníku teplé vody"
+      },
+      "additional_heater_temperature": {
+        "name": "Teplota přídavného zdroje"
+      },
+      "circulation_pump_speed": {
+        "name": "Otáčky oběhového čerpadla"
+      }
+    }
+  },
+  "exceptions": {
+    "gateway_offline": {
+      "message": "Brána je offline nebo neodpovídá."
+    },
+    "invalid_auth": {
+      "message": "API klíč je neplatný nebo vypršela jeho platnost."
+    },
+    "rate_limit": {
+      "message": "Limit požadavků na API Bosch je vyčerpaný."
+    },
+    "update_failed": {
+      "message": "Čtení z API Bosch selhalo: {error}"
+    }
+  }
+}

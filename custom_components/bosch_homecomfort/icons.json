@@ -1,0 +1,53 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "extra_hot_water": {
+        "default": "mdi:water-thermometer"
+      }
+    },
+    "sensor": {
+      "active_faults": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "circulation_pump_speed": {
+        "default": "mdi:pump"
+      },
+      "compressor_speed": {
+        "default": "mdi:speedometer"
+      },
+      "compressor_starts": {
+        "default": "mdi:counter"
+      },
+      "compressor_status": {
+        "default": "mdi:heat-pump-outline"
+      },
+      "dhw_mode": {
+        "default": "mdi:water-boiler"
+      },
+      "electric_heater_status": {
+        "default": "mdi:heating-coil"
+      },
+      "heat_demand": {
+        "default": "mdi:radiator"
+      },
+      "heat_produced": {
+        "default": "mdi:fire"
+      },
+      "heat_produced_dhw": {
+        "default": "mdi:fire"
+      },
+      "heat_produced_heating": {
+        "default": "mdi:fire"
+      },
+      "heating_mode": {
+        "default": "mdi:thermostat"
+      },
+      "performance_factor": {
+        "default": "mdi:chart-line"
+      },
+      "season": {
+        "default": "mdi:sun-snowflake-variant"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.DS_Store
+.env
+# Output of the scripts that map a gateway
+k30_hodnoty*.json

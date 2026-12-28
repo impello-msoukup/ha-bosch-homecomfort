@@ -1,0 +1,1648 @@
+{
+  "resources": {
+    "/dhwCircuits": {
+      "id": "/dhwCircuits",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/dhwCircuits/dhw1"
+        }
+      ]
+    },
+    "/dhwCircuits/dhw1": {
+      "id": "/dhwCircuits/dhw1",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/dhwCircuits/dhw1/actualTemp"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/charge"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/chargeDuration"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/circulationPump"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/currentSetpoint"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/ecoStop"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/highStop"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/lowStop"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/operationMode"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/overallStatus"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/reduceTempOnAlarm"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/singleChargeSetpoint"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/tdMode"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/tdmaxDuration"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/tdrunningStatus"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/tdsetPoint"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/tdwarmKeepingTime"
+        },
+        {
+          "id": "/dhwCircuits/dhw1/temperatureLevels"
+        }
+      ]
+    },
+    "/dhwCircuits/dhw1/actualTemp": {
+      "id": "/dhwCircuits/dhw1/actualTemp",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 46.0,
+      "unitOfMeasure": "C"
+    },
+    "/dhwCircuits/dhw1/charge": {
+      "id": "/dhwCircuits/dhw1/charge",
+      "type": "stringValue",
+      "writeable": 1,
+      "value": "stop",
+      "allowedValues": [
+        "start",
+        "stop"
+      ]
+    },
+    "/dhwCircuits/dhw1/chargeDuration": {
+      "id": "/dhwCircuits/dhw1/chargeDuration",
+      "type": "floatValue",
+      "writeable": 1,
+      "minValue": 15.0,
+      "value": 30.0,
+      "unitOfMeasure": "mins",
+      "maxValue": 2880.0
+    },
+    "/dhwCircuits/dhw1/currentSetpoint": {
+      "id": "/dhwCircuits/dhw1/currentSetpoint",
+      "type": "floatValue",
+      "writeable": 0,
+      "value": 55.0,
+      "unitOfMeasure": "C"
+    },
+    "/dhwCircuits/dhw1/operationMode": {
+      "id": "/dhwCircuits/dhw1/operationMode",
+      "type": "stringValue",
+      "writeable": 1,
+      "value": "low",
+      "allowedValues": [
+        "Off",
+        "low",
+        "high",
+        "ownprogram",
+        "eco"
+      ]
+    },
+    "/dhwCircuits/dhw1/overallStatus": {
+      "id": "/dhwCircuits/dhw1/overallStatus",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "dhw_enabled",
+      "allowedValues": [
+        "dhw_enabled",
+        "dhw_disabled"
+      ]
+    },
+    "/dhwCircuits/dhw1/tdrunningStatus": {
+      "id": "/dhwCircuits/dhw1/tdrunningStatus",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "off",
+      "allowedValues": [
+        "off",
+        "on"
+      ]
+    },
+    "/gateway/versionFirmware": {
+      "id": "/gateway/versionFirmware",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "16.00.01"
+    },
+    "/gateway/versionHardware": {
+      "id": "/gateway/versionHardware",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "K30RF_v1"
+    },
+    "/heatSources": {
+      "id": "/heatSources",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/Source"
+        },
+        {
+          "id": "/heatSources/actualHeatDemand"
+        },
+        {
+          "id": "/heatSources/actualModulation"
+        },
+        {
+          "id": "/heatSources/actualSupplyTemperature"
+        },
+        {
+          "id": "/heatSources/additionalHeater"
+        },
+        {
+          "id": "/heatSources/alternatingMode"
+        },
+        {
+          "id": "/heatSources/chStatus"
+        },
+        {
+          "id": "/heatSources/circulationCoolingSetpointDelta"
+        },
+        {
+          "id": "/heatSources/circulationHeatingSetpointDelta"
+        },
+        {
+          "id": "/heatSources/compressor"
+        },
+        {
+          "id": "/heatSources/currentSupplySetpoint"
+        },
+        {
+          "id": "/heatSources/dhw"
+        },
+        {
+          "id": "/heatSources/eHeater"
+        },
+        {
+          "id": "/heatSources/electricityConsumption"
+        },
+        {
+          "id": "/heatSources/emStatus"
+        },
+        {
+          "id": "/heatSources/emon"
+        },
+        {
+          "id": "/heatSources/externalInputs"
+        },
+        {
+          "id": "/heatSources/hs1"
+        },
+        {
+          "id": "/heatSources/indoorType"
+        },
+        {
+          "id": "/heatSources/info"
+        },
+        {
+          "id": "/heatSources/nominalCHPower"
+        },
+        {
+          "id": "/heatSources/numberOfStarts"
+        },
+        {
+          "id": "/heatSources/outdoorType"
+        },
+        {
+          "id": "/heatSources/pumpCirculationSpeed"
+        },
+        {
+          "id": "/heatSources/returnTemperature"
+        },
+        {
+          "id": "/heatSources/sensors"
+        },
+        {
+          "id": "/heatSources/smartGridMode"
+        },
+        {
+          "id": "/heatSources/standbyMode"
+        },
+        {
+          "id": "/heatSources/workingTime"
+        }
+      ]
+    },
+    "/heatSources/Source": {
+      "id": "/heatSources/Source",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/Source/eHeater"
+        }
+      ]
+    },
+    "/heatSources/Source/eHeater": {
+      "id": "/heatSources/Source/eHeater",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/Source/eHeater/status"
+        }
+      ]
+    },
+    "/heatSources/Source/eHeater/status": {
+      "id": "/heatSources/Source/eHeater/status",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "off",
+      "allowedValues": [
+        "off",
+        "heating",
+        "dhw",
+        "pool",
+        "pool_heat",
+        "defrost",
+        "alarm"
+      ]
+    },
+    "/heatSources/actualHeatDemand": {
+      "id": "/heatSources/actualHeatDemand",
+      "type": "arrayData",
+      "writeable": 0,
+      "allowedValues": [
+        "",
+        "ch",
+        "dhw",
+        "frost"
+      ],
+      "values": [
+        "ch"
+      ]
+    },
+    "/heatSources/actualModulation": {
+      "id": "/heatSources/actualModulation",
+      "type": "floatValue",
+      "writeable": 0,
+      "value": 0.0,
+      "unitOfMeasure": "%"
+    },
+    "/heatSources/actualSupplyTemperature": {
+      "id": "/heatSources/actualSupplyTemperature",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 28.0,
+      "unitOfMeasure": "C"
+    },
+    "/heatSources/additionalHeater": {
+      "id": "/heatSources/additionalHeater",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/additionalHeater/blocked"
+        },
+        {
+          "id": "/heatSources/additionalHeater/flowTemp"
+        },
+        {
+          "id": "/heatSources/additionalHeater/operationMode"
+        },
+        {
+          "id": "/heatSources/additionalHeater/outdoorBlockTemp"
+        },
+        {
+          "id": "/heatSources/additionalHeater/powerElecActualModulation"
+        },
+        {
+          "id": "/heatSources/additionalHeater/powerLimit"
+        }
+      ]
+    },
+    "/heatSources/additionalHeater/flowTemp": {
+      "id": "/heatSources/additionalHeater/flowTemp",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 31.7,
+      "unitOfMeasure": "C"
+    },
+    "/heatSources/additionalHeater/operationMode": {
+      "id": "/heatSources/additionalHeater/operationMode",
+      "type": "stringValue",
+      "writeable": 1,
+      "value": "manual",
+      "allowedValues": [
+        "manual",
+        "auto"
+      ]
+    },
+    "/heatSources/compressor": {
+      "id": "/heatSources/compressor",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/compressor/powerElecActual"
+        },
+        {
+          "id": "/heatSources/compressor/powerElecDesired"
+        },
+        {
+          "id": "/heatSources/compressor/status"
+        }
+      ]
+    },
+    "/heatSources/compressor/powerElecActual": {
+      "id": "/heatSources/compressor/powerElecActual",
+      "type": "floatValue",
+      "writeable": 0,
+      "value": 0.0,
+      "unitOfMeasure": "W"
+    },
+    "/heatSources/currentSupplySetpoint": {
+      "id": "/heatSources/currentSupplySetpoint",
+      "type": "floatValue",
+      "writeable": 0,
+      "value": 34.0,
+      "unitOfMeasure": "C"
+    },
+    "/heatSources/dhw": {
+      "id": "/heatSources/dhw",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/dhw/cylinderTemperature"
+        }
+      ]
+    },
+    "/heatSources/dhw/cylinderTemperature": {
+      "id": "/heatSources/dhw/cylinderTemperature",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 44.6,
+      "unitOfMeasure": "C"
+    },
+    "/heatSources/eHeater": {
+      "id": "/heatSources/eHeater",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/eHeater/powerElecActual"
+        },
+        {
+          "id": "/heatSources/eHeater/powerElecActualLowResolution"
+        },
+        {
+          "id": "/heatSources/eHeater/powerElecDesired"
+        }
+      ]
+    },
+    "/heatSources/eHeater/powerElecActual": {
+      "id": "/heatSources/eHeater/powerElecActual",
+      "type": "floatValue",
+      "writeable": 0,
+      "value": 0.0,
+      "unitOfMeasure": "W"
+    },
+    "/heatSources/eHeater/powerElecActualLowResolution": {
+      "id": "/heatSources/eHeater/powerElecActualLowResolution",
+      "type": "floatValue",
+      "writeable": 0,
+      "value": 0.0,
+      "unitOfMeasure": "kW"
+    },
+    "/heatSources/emStatus": {
+      "id": "/heatSources/emStatus",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "notConnected",
+      "allowedValues": [
+        "notConnected",
+        "inactive",
+        "activeCh",
+        "activeDhw"
+      ]
+    },
+    "/heatSources/emon": {
+      "id": "/heatSources/emon",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/emon/chConsumption"
+        },
+        {
+          "id": "/heatSources/emon/coolingConsumption"
+        },
+        {
+          "id": "/heatSources/emon/dhwConsumption"
+        },
+        {
+          "id": "/heatSources/emon/totalConsumption"
+        }
+      ]
+    },
+    "/heatSources/emon/chConsumption": {
+      "id": "/heatSources/emon/chConsumption",
+      "type": "emonValue",
+      "writeable": 0,
+      "values": [
+        {
+          "outputProduced": 51460
+        },
+        {
+          "eheater": 187
+        },
+        {
+          "compressor": 17429
+        }
+      ],
+      "unit": "kWh"
+    },
+    "/heatSources/emon/coolingConsumption": {
+      "id": "/heatSources/emon/coolingConsumption",
+      "type": "emonValue",
+      "writeable": 0,
+      "values": [
+        {
+          "outputProduced": 0
+        },
+        {
+          "compressor": 0
+        }
+      ],
+      "unit": "kWh"
+    },
+    "/heatSources/emon/dhwConsumption": {
+      "id": "/heatSources/emon/dhwConsumption",
+      "type": "emonValue",
+      "writeable": 0,
+      "values": [
+        {
+          "outputProduced": 4821
+        },
+        {
+          "eheater": 49
+        },
+        {
+          "compressor": 1634
+        }
+      ],
+      "unit": "kWh"
+    },
+    "/heatSources/emon/totalConsumption": {
+      "id": "/heatSources/emon/totalConsumption",
+      "type": "emonValue",
+      "writeable": 0,
+      "values": [
+        {
+          "outputProduced": 56290
+        },
+        {
+          "eheater": 239
+        },
+        {
+          "compressor": 19072
+        }
+      ],
+      "unit": "kWh"
+    },
+    "/heatSources/externalInputs": {
+      "id": "/heatSources/externalInputs",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/externalInputs/input1"
+        },
+        {
+          "id": "/heatSources/externalInputs/input2"
+        },
+        {
+          "id": "/heatSources/externalInputs/input3"
+        },
+        {
+          "id": "/heatSources/externalInputs/input4"
+        },
+        {
+          "id": "/heatSources/externalInputs/status"
+        }
+      ]
+    },
+    "/heatSources/externalInputs/input1": {
+      "id": "/heatSources/externalInputs/input1",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/externalInputs/input1/config"
+        }
+      ]
+    },
+    "/heatSources/externalInputs/input2": {
+      "id": "/heatSources/externalInputs/input2",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/externalInputs/input2/config"
+        }
+      ]
+    },
+    "/heatSources/externalInputs/input3": {
+      "id": "/heatSources/externalInputs/input3",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/externalInputs/input3/config"
+        }
+      ]
+    },
+    "/heatSources/externalInputs/input4": {
+      "id": "/heatSources/externalInputs/input4",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/externalInputs/input4/config"
+        }
+      ]
+    },
+    "/heatSources/externalInputs/status": {
+      "id": "/heatSources/externalInputs/status",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/externalInputs/status/coolingBlock"
+        }
+      ]
+    },
+    "/heatSources/externalInputs/status/coolingBlock": {
+      "id": "/heatSources/externalInputs/status/coolingBlock",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "no",
+      "allowedValues": [
+        "no",
+        "yes"
+      ]
+    },
+    "/heatSources/hs1": {
+      "id": "/heatSources/hs1",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/hs1/heatPumpType"
+        },
+        {
+          "id": "/heatSources/hs1/numberOfStarts"
+        },
+        {
+          "id": "/heatSources/hs1/refrigerant"
+        },
+        {
+          "id": "/heatSources/hs1/supplyFlowCondenserTemp"
+        },
+        {
+          "id": "/heatSources/hs1/type"
+        },
+        {
+          "id": "/heatSources/hs1/workingTime"
+        }
+      ]
+    },
+    "/heatSources/hs1/heatPumpType": {
+      "id": "/heatSources/hs1/heatPumpType",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "air_water",
+      "allowedValues": [
+        "air_water",
+        "liquid_water",
+        "exhaustAir_water"
+      ]
+    },
+    "/heatSources/hs1/numberOfStarts": {
+      "id": "/heatSources/hs1/numberOfStarts",
+      "type": "emonValue",
+      "writeable": 0,
+      "values": [
+        {
+          "ch": 2760
+        },
+        {
+          "dhw": 1029
+        },
+        {
+          "cooling": 0
+        },
+        {
+          "total": 3789
+        }
+      ]
+    },
+    "/heatSources/hs1/refrigerant": {
+      "id": "/heatSources/hs1/refrigerant",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/hs1/refrigerant/compressorActualSpeed"
+        },
+        {
+          "id": "/heatSources/hs1/refrigerant/compressorElecPowerActual"
+        },
+        {
+          "id": "/heatSources/hs1/refrigerant/compressorTemp"
+        },
+        {
+          "id": "/heatSources/hs1/refrigerant/heatCarrierPumpSpeed"
+        },
+        {
+          "id": "/heatSources/hs1/refrigerant/highPressureTemp"
+        },
+        {
+          "id": "/heatSources/hs1/refrigerant/hotGasTemp"
+        },
+        {
+          "id": "/heatSources/hs1/refrigerant/liquidPipeHeatingTemp"
+        },
+        {
+          "id": "/heatSources/hs1/refrigerant/lowPressureTemp"
+        },
+        {
+          "id": "/heatSources/hs1/refrigerant/status"
+        },
+        {
+          "id": "/heatSources/hs1/refrigerant/suctionGasTemp"
+        }
+      ]
+    },
+    "/heatSources/hs1/refrigerant/compressorActualSpeed": {
+      "id": "/heatSources/hs1/refrigerant/compressorActualSpeed",
+      "type": "integerValue",
+      "writeable": 0,
+      "value": 0,
+      "unitOfMeasure": "%"
+    },
+    "/heatSources/hs1/refrigerant/compressorElecPowerActual": {
+      "id": "/heatSources/hs1/refrigerant/compressorElecPowerActual",
+      "type": "floatValue",
+      "writeable": 0,
+      "value": 0.0,
+      "unitOfMeasure": "W"
+    },
+    "/heatSources/hs1/refrigerant/compressorTemp": {
+      "id": "/heatSources/hs1/refrigerant/compressorTemp",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 48.2,
+      "unitOfMeasure": "C"
+    },
+    "/heatSources/hs1/refrigerant/heatCarrierPumpSpeed": {
+      "id": "/heatSources/hs1/refrigerant/heatCarrierPumpSpeed",
+      "type": "integerValue",
+      "writeable": 0,
+      "value": 10,
+      "unitOfMeasure": "%"
+    },
+    "/heatSources/hs1/refrigerant/highPressureTemp": {
+      "id": "/heatSources/hs1/refrigerant/highPressureTemp",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 6.1,
+      "unitOfMeasure": "C"
+    },
+    "/heatSources/hs1/refrigerant/hotGasTemp": {
+      "id": "/heatSources/hs1/refrigerant/hotGasTemp",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 39.4,
+      "unitOfMeasure": "C"
+    },
+    "/heatSources/hs1/refrigerant/liquidPipeHeatingTemp": {
+      "id": "/heatSources/hs1/refrigerant/liquidPipeHeatingTemp",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 23.7,
+      "unitOfMeasure": "C"
+    },
+    "/heatSources/hs1/refrigerant/lowPressureTemp": {
+      "id": "/heatSources/hs1/refrigerant/lowPressureTemp",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 6.4,
+      "unitOfMeasure": "C"
+    },
+    "/heatSources/hs1/refrigerant/status": {
+      "id": "/heatSources/hs1/refrigerant/status",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "off",
+      "allowedValues": [
+        "off",
+        "heating",
+        "cooling",
+        "dhw",
+        "pool",
+        "pool_heat",
+        "defrost",
+        "alarm"
+      ]
+    },
+    "/heatSources/hs1/refrigerant/suctionGasTemp": {
+      "id": "/heatSources/hs1/refrigerant/suctionGasTemp",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 24.6,
+      "unitOfMeasure": "C"
+    },
+    "/heatSources/hs1/supplyFlowCondenserTemp": {
+      "id": "/heatSources/hs1/supplyFlowCondenserTemp",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 29.9,
+      "unitOfMeasure": "C"
+    },
+    "/heatSources/hs1/workingTime": {
+      "id": "/heatSources/hs1/workingTime",
+      "type": "emonValue",
+      "writeable": 0,
+      "values": [
+        {
+          "ch": 45740430
+        },
+        {
+          "dhw": 3882360
+        },
+        {
+          "cooling": 0
+        },
+        {
+          "total": 49622790
+        }
+      ],
+      "unit": "s"
+    },
+    "/heatSources/numberOfStarts": {
+      "id": "/heatSources/numberOfStarts",
+      "type": "floatValue",
+      "writeable": 0,
+      "value": 3789.0
+    },
+    "/heatSources/returnTemperature": {
+      "id": "/heatSources/returnTemperature",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 32.0,
+      "unitOfMeasure": "C"
+    },
+    "/heatSources/sensors": {
+      "id": "/heatSources/sensors",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/sensors/evaporatorTemp_tl2"
+        }
+      ]
+    },
+    "/heatSources/sensors/evaporatorTemp_tl2": {
+      "id": "/heatSources/sensors/evaporatorTemp_tl2",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 7.3,
+      "unitOfMeasure": "C"
+    },
+    "/heatSources/workingTime": {
+      "id": "/heatSources/workingTime",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatSources/workingTime/totalSystem"
+        }
+      ]
+    },
+    "/heatSources/workingTime/totalSystem": {
+      "id": "/heatSources/workingTime/totalSystem",
+      "type": "floatValue",
+      "writeable": 0,
+      "value": 49622790.0,
+      "unitOfMeasure": "s"
+    },
+    "/heatingCircuits": {
+      "id": "/heatingCircuits",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatingCircuits/hc1"
+        }
+      ]
+    },
+    "/heatingCircuits/hc1": {
+      "id": "/heatingCircuits/hc1",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/heatingCircuits/hc1/activeSwitchProgram"
+        },
+        {
+          "id": "/heatingCircuits/hc1/controlType"
+        },
+        {
+          "id": "/heatingCircuits/hc1/currentRoomSetpoint"
+        },
+        {
+          "id": "/heatingCircuits/hc1/currentSuWiMode"
+        },
+        {
+          "id": "/heatingCircuits/hc1/heatCoolMode"
+        },
+        {
+          "id": "/heatingCircuits/hc1/heatCurve"
+        },
+        {
+          "id": "/heatingCircuits/hc1/heatingType"
+        },
+        {
+          "id": "/heatingCircuits/hc1/maxFlowTemp"
+        },
+        {
+          "id": "/heatingCircuits/hc1/operationMode"
+        },
+        {
+          "id": "/heatingCircuits/hc1/overallStatus"
+        },
+        {
+          "id": "/heatingCircuits/hc1/roomTempOffset"
+        },
+        {
+          "id": "/heatingCircuits/hc1/roomtemperature"
+        },
+        {
+          "id": "/heatingCircuits/hc1/suWiHeatingStopRemainingTime"
+        },
+        {
+          "id": "/heatingCircuits/hc1/suWiSwitchMode"
+        },
+        {
+          "id": "/heatingCircuits/hc1/suWiThreshold"
+        },
+        {
+          "id": "/heatingCircuits/hc1/switchProgramMode"
+        },
+        {
+          "id": "/heatingCircuits/hc1/switchPrograms"
+        },
+        {
+          "id": "/heatingCircuits/hc1/targetSupplyTemp"
+        },
+        {
+          "id": "/heatingCircuits/hc1/temperatureLevels"
+        },
+        {
+          "id": "/heatingCircuits/hc1/temporaryRoomSetpoint"
+        }
+      ]
+    },
+    "/heatingCircuits/hc1/currentRoomSetpoint": {
+      "id": "/heatingCircuits/hc1/currentRoomSetpoint",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "off": 0.0
+        }
+      ],
+      "value": 20.0,
+      "unitOfMeasure": "C"
+    },
+    "/heatingCircuits/hc1/currentSuWiMode": {
+      "id": "/heatingCircuits/hc1/currentSuWiMode",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "forced",
+      "allowedValues": [
+        "forced",
+        "off",
+        "cooling"
+      ]
+    },
+    "/heatingCircuits/hc1/heatingType": {
+      "id": "/heatingCircuits/hc1/heatingType",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "radiator",
+      "allowedValues": [
+        "radiator",
+        "convector",
+        "floor"
+      ]
+    },
+    "/heatingCircuits/hc1/maxFlowTemp": {
+      "id": "/heatingCircuits/hc1/maxFlowTemp",
+      "type": "floatValue",
+      "writeable": 1,
+      "minValue": 30.0,
+      "stepSize": 1.0,
+      "value": 60.0,
+      "unitOfMeasure": "C",
+      "maxValue": 85.0
+    },
+    "/heatingCircuits/hc1/operationMode": {
+      "id": "/heatingCircuits/hc1/operationMode",
+      "type": "stringValue",
+      "writeable": 1,
+      "value": "auto",
+      "allowedValues": [
+        "manual",
+        "auto"
+      ]
+    },
+    "/heatingCircuits/hc1/overallStatus": {
+      "id": "/heatingCircuits/hc1/overallStatus",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "ch_enabled",
+      "allowedValues": [
+        "ch_enabled",
+        "ch_disabled"
+      ]
+    },
+    "/heatingCircuits/hc1/roomtemperature": {
+      "id": "/heatingCircuits/hc1/roomtemperature",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": -32768.0,
+      "unitOfMeasure": "C"
+    },
+    "/heatingCircuits/hc1/suWiSwitchMode": {
+      "id": "/heatingCircuits/hc1/suWiSwitchMode",
+      "type": "stringValue",
+      "writeable": 1,
+      "value": "automatic",
+      "allowedValues": [
+        "off",
+        "automatic",
+        "forced"
+      ]
+    },
+    "/heatingCircuits/hc1/suWiThreshold": {
+      "id": "/heatingCircuits/hc1/suWiThreshold",
+      "type": "floatValue",
+      "writeable": 1,
+      "minValue": 10.0,
+      "stepSize": 1.0,
+      "value": 15.0,
+      "unitOfMeasure": "C",
+      "maxValue": 30.0
+    },
+    "/notifications": {
+      "id": "/notifications",
+      "type": "errorList",
+      "writeable": 0,
+      "values": []
+    },
+    "/pool": {
+      "id": "/pool",
+      "type": "refEnum",
+      "references": []
+    },
+    "/recordings": {
+      "id": "/recordings",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/dhwCircuits"
+        },
+        {
+          "id": "/recordings/heatSources"
+        },
+        {
+          "id": "/recordings/heatingCircuits"
+        },
+        {
+          "id": "/recordings/system"
+        }
+      ]
+    },
+    "/recordings/dhwCircuits": {
+      "id": "/recordings/dhwCircuits",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/dhwCircuits/dhw1"
+        }
+      ]
+    },
+    "/recordings/dhwCircuits/dhw1": {
+      "id": "/recordings/dhwCircuits/dhw1",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/dhwCircuits/dhw1/actualTemp"
+        }
+      ]
+    },
+    "/recordings/heatSources": {
+      "id": "/recordings/heatSources",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/heatSources/actualSupplyTemperature"
+        },
+        {
+          "id": "/recordings/heatSources/emon"
+        }
+      ]
+    },
+    "/recordings/heatSources/emon": {
+      "id": "/recordings/heatSources/emon",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/heatSources/emon/ch"
+        },
+        {
+          "id": "/recordings/heatSources/emon/cooling"
+        },
+        {
+          "id": "/recordings/heatSources/emon/dhw"
+        },
+        {
+          "id": "/recordings/heatSources/emon/total"
+        }
+      ]
+    },
+    "/recordings/heatSources/emon/ch": {
+      "id": "/recordings/heatSources/emon/ch",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/heatSources/emon/ch/compressor"
+        },
+        {
+          "id": "/recordings/heatSources/emon/ch/eheater"
+        },
+        {
+          "id": "/recordings/heatSources/emon/ch/numberOfStarts"
+        },
+        {
+          "id": "/recordings/heatSources/emon/ch/outputProduced"
+        },
+        {
+          "id": "/recordings/heatSources/emon/ch/workingTime"
+        }
+      ]
+    },
+    "/recordings/heatSources/emon/cooling": {
+      "id": "/recordings/heatSources/emon/cooling",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/heatSources/emon/cooling/compressor"
+        },
+        {
+          "id": "/recordings/heatSources/emon/cooling/numberOfStarts"
+        },
+        {
+          "id": "/recordings/heatSources/emon/cooling/outputProduced"
+        },
+        {
+          "id": "/recordings/heatSources/emon/cooling/workingTime"
+        }
+      ]
+    },
+    "/recordings/heatSources/emon/dhw": {
+      "id": "/recordings/heatSources/emon/dhw",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/heatSources/emon/dhw/compressor"
+        },
+        {
+          "id": "/recordings/heatSources/emon/dhw/eheater"
+        },
+        {
+          "id": "/recordings/heatSources/emon/dhw/numberOfStarts"
+        },
+        {
+          "id": "/recordings/heatSources/emon/dhw/outputProduced"
+        },
+        {
+          "id": "/recordings/heatSources/emon/dhw/workingTime"
+        }
+      ]
+    },
+    "/recordings/heatSources/emon/total": {
+      "id": "/recordings/heatSources/emon/total",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/heatSources/emon/total/compressor"
+        },
+        {
+          "id": "/recordings/heatSources/emon/total/eheater"
+        },
+        {
+          "id": "/recordings/heatSources/emon/total/numberOfStarts"
+        },
+        {
+          "id": "/recordings/heatSources/emon/total/outputProduced"
+        },
+        {
+          "id": "/recordings/heatSources/emon/total/workingTime"
+        }
+      ]
+    },
+    "/recordings/heatingCircuits": {
+      "id": "/recordings/heatingCircuits",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/heatingCircuits/hc1"
+        }
+      ]
+    },
+    "/recordings/heatingCircuits/hc1": {
+      "id": "/recordings/heatingCircuits/hc1",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/heatingCircuits/hc1/roomtemperature"
+        }
+      ]
+    },
+    "/recordings/system": {
+      "id": "/recordings/system",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/system/sensors"
+        }
+      ]
+    },
+    "/recordings/system/sensors": {
+      "id": "/recordings/system/sensors",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/system/sensors/temperatures"
+        }
+      ]
+    },
+    "/recordings/system/sensors/temperatures": {
+      "id": "/recordings/system/sensors/temperatures",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/recordings/system/sensors/temperatures/outdoor_t1"
+        }
+      ]
+    },
+    "/solarCircuits": {
+      "id": "/solarCircuits",
+      "type": "refEnum",
+      "references": []
+    },
+    "/system": {
+      "id": "/system",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/system/brand"
+        },
+        {
+          "id": "/system/bus"
+        },
+        {
+          "id": "/system/components"
+        },
+        {
+          "id": "/system/country"
+        },
+        {
+          "id": "/system/dampedOutdoorTemp"
+        },
+        {
+          "id": "/system/dateTime"
+        },
+        {
+          "id": "/system/globalSeasonOptimizer"
+        },
+        {
+          "id": "/system/iSRC"
+        },
+        {
+          "id": "/system/info"
+        },
+        {
+          "id": "/system/minOutdoorTemp"
+        },
+        {
+          "id": "/system/powerConstraints"
+        },
+        {
+          "id": "/system/powerLimitation"
+        },
+        {
+          "id": "/system/sensors"
+        },
+        {
+          "id": "/system/silentMode"
+        },
+        {
+          "id": "/system/switchPrograms"
+        },
+        {
+          "id": "/system/type"
+        },
+        {
+          "id": "/system/variableTariff"
+        }
+      ]
+    },
+    "/system/bus": {
+      "id": "/system/bus",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "EMS2_0",
+      "allowedValues": [
+        "Detecting",
+        "EMS2_0",
+        "No_Bus"
+      ]
+    },
+    "/system/iSRC": {
+      "id": "/system/iSRC",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/system/iSRC/installationStatus"
+        },
+        {
+          "id": "/system/iSRC/supportStatus"
+        }
+      ]
+    },
+    "/system/iSRC/installationStatus": {
+      "id": "/system/iSRC/installationStatus",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "TIMEOUT",
+      "allowedValues": [
+        "TIMEOUT",
+        "IN_PROGRESS",
+        "SUCCESS"
+      ]
+    },
+    "/system/iSRC/supportStatus": {
+      "id": "/system/iSRC/supportStatus",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "NOT_SUPPORTED_INCOMPATIBLE_CONTROLLER",
+      "allowedValues": [
+        "NOT_SUPPORTED_INCOMPATIBLE_CONTROLLER",
+        "NOT_SUPPORTED_PAIRING_ENABLED",
+        "SUPPORTED",
+        "IN_EVALUATION"
+      ]
+    },
+    "/system/powerConstraints": {
+      "id": "/system/powerConstraints",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/system/powerConstraints/externalInputs"
+        }
+      ]
+    },
+    "/system/powerConstraints/externalInputs": {
+      "id": "/system/powerConstraints/externalInputs",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/system/powerConstraints/externalInputs/appliancePowerBlock"
+        }
+      ]
+    },
+    "/system/powerConstraints/externalInputs/appliancePowerBlock": {
+      "id": "/system/powerConstraints/externalInputs/appliancePowerBlock",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/system/powerConstraints/externalInputs/appliancePowerBlock/status"
+        }
+      ]
+    },
+    "/system/powerConstraints/externalInputs/appliancePowerBlock/status": {
+      "id": "/system/powerConstraints/externalInputs/appliancePowerBlock/status",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "inactive",
+      "allowedValues": [
+        "inactive",
+        "active"
+      ]
+    },
+    "/system/sensors": {
+      "id": "/system/sensors",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/system/sensors/temperatures"
+        }
+      ]
+    },
+    "/system/sensors/temperatures": {
+      "id": "/system/sensors/temperatures",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/system/sensors/temperatures/outdoor_t1"
+        }
+      ]
+    },
+    "/system/sensors/temperatures/outdoor_t1": {
+      "id": "/system/sensors/temperatures/outdoor_t1",
+      "type": "floatValue",
+      "writeable": 0,
+      "state": [
+        {
+          "open": -32768.0
+        },
+        {
+          "short": 32767.0
+        }
+      ],
+      "value": 8.7,
+      "unitOfMeasure": "C"
+    },
+    "/system/type": {
+      "id": "/system/type",
+      "type": "stringValue",
+      "writeable": 0,
+      "value": "heatpump_single",
+      "allowedValues": [
+        "unknown",
+        "heatpump_cascade",
+        "heatpump_single",
+        "eHybrid",
+        "hybman",
+        "hybridBoiler",
+        "boiler"
+      ]
+    },
+    "/system/variableTariff": {
+      "id": "/system/variableTariff",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/system/variableTariff/supportStatus"
+        }
+      ]
+    },
+    "/system/variableTariff/supportStatus": {
+      "id": "/system/variableTariff/supportStatus",
+      "type": "arrayData",
+      "writeable": 0,
+      "allowedValues": [
+        "not_supported",
+        "vta_gateway",
+        "in_evaluation",
+        "blocked"
+      ],
+      "values": [
+        "not_supported"
+      ]
+    },
+    "/ventilation": {
+      "id": "/ventilation",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/ventilation/zone1"
+        }
+      ]
+    },
+    "/ventilation/zone1": {
+      "id": "/ventilation/zone1",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/ventilation/zone1/switchPrograms"
+        }
+      ]
+    },
+    "/zones": {
+      "id": "/zones",
+      "type": "refEnum",
+      "references": [
+        {
+          "id": "/zones/list"
+        }
+      ]
+    }
+  },
+  "errors": {
+    "/dhwCircuits/dhw1/chargeRemainingTime": 404,
+    "/dhwCircuits/dhw1/circulationPump": 400,
+    "/dhwCircuits/dhw1/ecoStop": 400,
+    "/dhwCircuits/dhw1/highStop": 400,
+    "/dhwCircuits/dhw1/lowStop": 400,
+    "/dhwCircuits/dhw1/reduceTempOnAlarm": 400,
+    "/dhwCircuits/dhw1/singleChargeSetpoint": 400,
+    "/dhwCircuits/dhw1/tdMode": 400,
+    "/dhwCircuits/dhw1/tdmaxDuration": 400,
+    "/dhwCircuits/dhw1/tdsetPoint": 400,
+    "/dhwCircuits/dhw1/tdwarmKeepingTime": 400,
+    "/dhwCircuits/dhw1/temperatureLevels": 400,
+    "/heatSources/additionalHeater/blocked": 400,
+    "/heatSources/additionalHeater/outdoorBlockTemp": 400,
+    "/heatSources/additionalHeater/powerElecActualModulation": 400,
+    "/heatSources/additionalHeater/powerLimit": 400,
+    "/heatSources/alternatingMode": 400,
+    "/heatSources/chStatus": 400,
+    "/heatSources/circulationCoolingSetpointDelta": 400,
+    "/heatSources/circulationHeatingSetpointDelta": 400,
+    "/heatSources/compressor/powerElecDesired": 400,
+    "/heatSources/compressor/status": 400,
+    "/heatSources/eHeater/powerElecDesired": 400,
+    "/heatSources/electricityConsumption": 400,
+    "/heatSources/externalInputs/input1/config": 400,
+    "/heatSources/externalInputs/input2/config": 400,
+    "/heatSources/externalInputs/input3/config": 400,
+    "/heatSources/externalInputs/input4/config": 400,
+    "/heatSources/hs1/pumpVolumeFlow": 404,
+    "/heatSources/hs1/returnFlowTemp": 404,
+    "/heatSources/hs1/type": 400,
+    "/heatSources/indoorType": 400,
+    "/heatSources/info": 400,
+    "/heatSources/nominalCHPower": 400,
+    "/heatSources/outdoorType": 400,
+    "/heatSources/pumpCirculationSpeed": 400,
+    "/heatSources/smartGridMode": 400,
+    "/heatSources/standbyMode": 400,
+    "/heatSources/systemPressure": 404,
+    "/heatingCircuits/hc1/activeSwitchProgram": 400,
+    "/heatingCircuits/hc1/controlType": 400,
+    "/heatingCircuits/hc1/cooling/operationMode": 404,
+    "/heatingCircuits/hc1/heatCoolMode": 400,
+    "/heatingCircuits/hc1/heatCurve": 400,
+    "/heatingCircuits/hc1/manualRoomSetpoint": 404,
+    "/heatingCircuits/hc1/roomTempOffset": 400,
+    "/heatingCircuits/hc1/suWiHeatingStopRemainingTime": 400,
+    "/heatingCircuits/hc1/switchProgramMode": 400,
+    "/heatingCircuits/hc1/switchPrograms": 400,
+    "/heatingCircuits/hc1/targetSupplyTemp": 400,
+    "/heatingCircuits/hc1/temperatureLevels": 400,
+    "/heatingCircuits/hc1/temporaryRoomSetpoint": 400,
+    "/recordings/dhwCircuits/dhw1/actualTemp": 400,
+    "/recordings/heatSources/actualSupplyTemperature": 400,
+    "/recordings/heatSources/emon/ch/compressor": 400,
+    "/recordings/heatSources/emon/ch/eheater": 400,
+    "/recordings/heatSources/emon/ch/numberOfStarts": 400,
+    "/recordings/heatSources/emon/ch/outputProduced": 400,
+    "/recordings/heatSources/emon/ch/workingTime": 400,
+    "/recordings/heatSources/emon/cooling/compressor": 400,
+    "/recordings/heatSources/emon/cooling/numberOfStarts": 400,
+    "/recordings/heatSources/emon/cooling/outputProduced": 400,
+    "/recordings/heatSources/emon/cooling/workingTime": 400,
+    "/recordings/heatSources/emon/dhw/compressor": 400,
+    "/recordings/heatSources/emon/dhw/eheater": 400,
+    "/recordings/heatSources/emon/dhw/numberOfStarts": 400,
+    "/recordings/heatSources/emon/dhw/outputProduced": 400,
+    "/recordings/heatSources/emon/dhw/workingTime": 400,
+    "/recordings/heatSources/emon/total/compressor": 400,
+    "/recordings/heatSources/emon/total/eheater": 400,
+    "/recordings/heatSources/emon/total/numberOfStarts": 400,
+    "/recordings/heatSources/emon/total/outputProduced": 400,
+    "/recordings/heatSources/emon/total/workingTime": 400,
+    "/recordings/heatingCircuits/hc1/roomtemperature": 400,
+    "/recordings/system/sensors/temperatures/outdoor_t1": 400,
+    "/system/awayMode/enabled": 404,
+    "/system/brand": 400,
+    "/system/components": 400,
+    "/system/country": 400,
+    "/system/dampedOutdoorTemp": 400,
+    "/system/dateTime": 400,
+    "/system/globalSeasonOptimizer": 400,
+    "/system/info": 400,
+    "/system/minOutdoorTemp": 400,
+    "/system/powerLimitation": 400,
+    "/system/silentMode": 400,
+    "/system/switchPrograms": 400,
+    "/ventilation/zone1/switchPrograms": 400,
+    "/zones/list": 400
+  }
+}

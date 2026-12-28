@@ -1,0 +1,256 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Bosch Home Comfort",
+        "description": "Create an API key in the [Bosch developer portal]({api_keys_url}). Sign in with the same SingleKey ID you use in the mobile app.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The key is shown only once when you create it. A read-only key is enough."
+        }
+      },
+      "gateway": {
+        "title": "Choose a gateway",
+        "data": {
+          "gateway_id": "Gateway"
+        },
+        "data_description": {
+          "gateway_id": "To add another gateway, set up the integration again."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Replace the API key",
+        "description": "The API no longer accepts the key. It has probably expired. Create a new one in the [Bosch developer portal]({api_keys_url}).",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The key is shown only once when you create it. A read-only key is enough."
+        }
+      },
+      "reconfigure": {
+        "title": "Replace the API key",
+        "description": "Create a new key in the [Bosch developer portal]({api_keys_url}). Your entities and their history are kept.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The key is shown only once when you create it. A read-only key is enough."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The Bosch API could not be reached. Try again later.",
+      "invalid_auth": "The API key is invalid or has expired.",
+      "no_gateway": "The account of this key has no supported gateway (K30 or K40).",
+      "rate_limit": "The request limit is used up. Try again later.",
+      "unknown": "Unexpected error",
+      "wrong_account": "This key belongs to an account without the gateway that is already set up."
+    },
+    "abort": {
+      "already_configured": "The gateway is already set up.",
+      "reauth_successful": "The API key was replaced.",
+      "reconfigure_successful": "The API key was replaced."
+    }
+  },
+  "device": {
+    "heat_pump": {
+      "name": "Heat pump"
+    },
+    "heating_system": {
+      "name": "Heating system"
+    },
+    "heating_circuit": {
+      "name": "Heating circuit {number}"
+    },
+    "dhw_circuit": {
+      "name": "Hot water {number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "extra_hot_water": {
+        "name": "One-time charge"
+      }
+    },
+    "sensor": {
+      "outdoor_temperature": {
+        "name": "Outdoor temperature"
+      },
+      "supply_temperature": {
+        "name": "Supply temperature"
+      },
+      "supply_setpoint": {
+        "name": "Supply target temperature"
+      },
+      "return_temperature": {
+        "name": "Return temperature"
+      },
+      "heat_demand": {
+        "name": "Heat demand",
+        "state": {
+          "none": "None",
+          "ch": "Heating",
+          "dhw": "Hot water",
+          "ch_dhw": "Heating and hot water",
+          "frost": "Frost protection"
+        }
+      },
+      "compressor_status": {
+        "name": "Compressor status",
+        "state": {
+          "off": "Off",
+          "heating": "Heating",
+          "dhw": "Hot water",
+          "pool": "Pool",
+          "pool_heat": "Pool and heating",
+          "defrost": "Defrosting",
+          "alarm": "Fault",
+          "cooling": "Cooling"
+        }
+      },
+      "compressor_speed": {
+        "name": "Compressor speed"
+      },
+      "compressor_power": {
+        "name": "Compressor power"
+      },
+      "electric_heater_status": {
+        "name": "Electric heater status",
+        "state": {
+          "off": "Off",
+          "heating": "Heating",
+          "dhw": "Hot water",
+          "pool": "Pool",
+          "pool_heat": "Pool and heating",
+          "defrost": "Defrosting",
+          "alarm": "Fault"
+        }
+      },
+      "electric_heater_power": {
+        "name": "Electric heater power"
+      },
+      "active_faults": {
+        "name": "Active faults",
+        "unit_of_measurement": "faults"
+      },
+      "room_setpoint": {
+        "name": "Room target temperature"
+      },
+      "room_temperature": {
+        "name": "Room temperature"
+      },
+      "heating_mode": {
+        "name": "Mode",
+        "state": {
+          "auto": "Automatic",
+          "manual": "Manual"
+        }
+      },
+      "season": {
+        "name": "Season",
+        "state": {
+          "forced": "Heating",
+          "off": "Summer",
+          "cooling": "Cooling"
+        }
+      },
+      "dhw_temperature": {
+        "name": "Temperature"
+      },
+      "dhw_setpoint": {
+        "name": "Target temperature"
+      },
+      "dhw_mode": {
+        "name": "Mode",
+        "state": {
+          "off": "Off",
+          "low": "Eco",
+          "high": "Comfort",
+          "ownprogram": "Own program",
+          "eco": "Eco+"
+        }
+      },
+      "compressor_energy": {
+        "name": "Compressor energy"
+      },
+      "compressor_energy_heating": {
+        "name": "Compressor energy for heating"
+      },
+      "compressor_energy_dhw": {
+        "name": "Compressor energy for hot water"
+      },
+      "electric_heater_energy": {
+        "name": "Electric heater energy"
+      },
+      "heat_produced": {
+        "name": "Heat produced"
+      },
+      "heat_produced_heating": {
+        "name": "Heat produced for heating"
+      },
+      "heat_produced_dhw": {
+        "name": "Heat produced for hot water"
+      },
+      "performance_factor": {
+        "name": "Performance factor"
+      },
+      "compressor_starts": {
+        "name": "Compressor starts",
+        "unit_of_measurement": "starts"
+      },
+      "compressor_hours": {
+        "name": "Compressor operating time"
+      },
+      "condenser_temperature": {
+        "name": "Condenser supply temperature"
+      },
+      "compressor_temperature": {
+        "name": "Compressor temperature"
+      },
+      "hot_gas_temperature": {
+        "name": "Hot gas temperature"
+      },
+      "suction_gas_temperature": {
+        "name": "Suction gas temperature"
+      },
+      "liquid_line_temperature": {
+        "name": "Liquid line temperature"
+      },
+      "high_pressure_temperature": {
+        "name": "High-pressure side temperature"
+      },
+      "low_pressure_temperature": {
+        "name": "Low-pressure side temperature"
+      },
+      "evaporator_temperature": {
+        "name": "Evaporator temperature"
+      },
+      "cylinder_temperature": {
+        "name": "Hot water cylinder temperature"
+      },
+      "additional_heater_temperature": {
+        "name": "Additional heater temperature"
+      },
+      "circulation_pump_speed": {
+        "name": "Circulation pump speed"
+      }
+    }
+  },
+  "exceptions": {
+    "gateway_offline": {
+      "message": "The gateway is offline or not responding."
+    },
+    "invalid_auth": {
+      "message": "The API key is invalid or has expired."
+    },
+    "rate_limit": {
+      "message": "The request limit of the Bosch API is used up."
+    },
+    "update_failed": {
+      "message": "Reading from the Bosch API failed: {error}"
+    }
+  }
+}
