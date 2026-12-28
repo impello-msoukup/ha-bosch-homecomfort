@@ -112,7 +112,7 @@
         }
       },
       "compressor_speed": {
-        "name": "Compressor speed"
+        "name": "Compressor output"
       },
       "compressor_power": {
         "name": "Compressor power"
@@ -169,7 +169,7 @@
           "off": "Off",
           "low": "Eco",
           "high": "Comfort",
-          "ownprogram": "Own program",
+          "ownprogram": "Auto",
           "eco": "Eco+"
         }
       },

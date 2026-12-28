@@ -39,7 +39,7 @@ Keys expire after 90 days unless you choose another period. Home Assistant then 
 
 | Device | Entities |
 | --- | --- |
-| Heat pump | Outdoor, supply and return temperature, supply target, heat demand, compressor status, speed, power, starts and operating time, electric heater status and power, active faults |
+| Heat pump | Outdoor, supply and return temperature, supply target, heat demand, compressor status, output, power, starts and operating time, electric heater status and power, active faults |
 | Heat pump, energy | Electricity used by the compressor (total, heating, hot water) and electric heater, heat produced (total, heating, hot water), performance factor |
 | Heating circuit | Room target temperature, room temperature, mode, season |
 | Hot water | Temperature, target temperature, mode, one-time charge |
