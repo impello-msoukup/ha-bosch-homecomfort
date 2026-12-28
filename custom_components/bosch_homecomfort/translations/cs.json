@@ -112,7 +112,7 @@
         }
       },
       "compressor_speed": {
-        "name": "Otáčky kompresoru"
+        "name": "Výkon kompresoru"
       },
       "compressor_power": {
         "name": "Příkon kompresoru"
@@ -169,7 +169,7 @@
           "off": "Vypnuto",
           "low": "Eco",
           "high": "Komfort",
-          "ownprogram": "Vlastní program",
+          "ownprogram": "Auto",
           "eco": "Eco+"
         }
       },

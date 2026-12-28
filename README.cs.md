@@ -39,7 +39,7 @@ Pokud nezvolíte jinak, klíč platí 90 dní. Potom vás Home Assistant požád
 
 | Zařízení | Entity |
 | --- | --- |
-| Tepelné čerpadlo | Venkovní a výstupní teplota, teplota zpátečky, požadovaná výstupní teplota, potřeba tepla, stav, otáčky, příkon, starty a provozní doba kompresoru, stav a příkon elektrického ohřevu, aktivní poruchy |
+| Tepelné čerpadlo | Venkovní a výstupní teplota, teplota zpátečky, požadovaná výstupní teplota, potřeba tepla, stav, výkon, příkon, starty a provozní doba kompresoru, stav a příkon elektrického ohřevu, aktivní poruchy |
 | Tepelné čerpadlo, energie | Spotřeba kompresoru (celkem, topení, teplá voda) a elektrického ohřevu, vyrobené teplo (celkem, topení, teplá voda), topný faktor |
 | Topný okruh | Požadovaná teplota v místnosti, teplota v místnosti, režim, sezóna |
 | Teplá voda | Teplota, požadovaná teplota, režim, jednorázový ohřev |
