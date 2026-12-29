@@ -69,8 +69,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: BoschConfigEntry) -> boo
     await counters.async_config_entry_first_refresh()
 
     # The devices of the circuits refer to this one, so it has to exist first.
-    device = dr.async_get(hass).async_get_or_create(
-        config_entry_id=entry.entry_id, **main_device_info(installation)
+    device = dr.async_get(hass).async_get_or_create_from_info(
+        config_entry_id=entry.entry_id, device_info=main_device_info(installation)
     )
     entry.runtime_data = BoschData(installation, device.id, operating, counters)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
