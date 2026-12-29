@@ -10,7 +10,7 @@ Jde o komunitní projekt, který není s Boschem nijak spojený.
 
 - **Brány:** K 30 RF a podle dokumentace Bosch i K 40 RF.
 - **Vyzkoušeno s:** tepelným čerpadlem vzduch-voda Bosch 6000 AW s bránou K 30 RF, firmware 16.00.01.
-- **Home Assistant:** 2026.10.4 nebo novější.
+- **Home Assistant:** 2026.11.0 nebo novější.
 
 Fungovat by měly i další systémy s těmito bránami. Integrace vytvoří jen entity, které váš systém nabízí.
 
@@ -74,7 +74,8 @@ Testy potřebují Python 3.14 a používají zaznamenané odpovědi, takže k ni
 ```bash
 python3.14 -m venv .venv
 .venv/bin/pip install -r requirements_test.txt
-.venv/bin/pytest
+.venv/bin/pip install --no-deps pytest-homeassistant-custom-component==0.13.375
+.venv/bin/python tests/run.py
 ```
 
 Nový jazyk přidáte zkopírováním `translations/en.json` do souboru pojmenovaného podle kódu jazyka a překladem textů.

@@ -10,7 +10,7 @@ This is a community project. It is not affiliated with or endorsed by Bosch.
 
 - **Gateways:** K 30 RF, and K 40 RF according to the Bosch documentation.
 - **Tested with:** a Bosch 6000 AW air-to-water heat pump with a K 30 RF gateway, firmware 16.00.01.
-- **Home Assistant:** 2026.10.4 or newer.
+- **Home Assistant:** 2026.11.0 or newer.
 
 Other systems with these gateways should work too. The integration creates only the entities your system provides.
 
@@ -74,7 +74,8 @@ The tests need Python 3.14 and use recorded answers, so they do not need an API 
 ```bash
 python3.14 -m venv .venv
 .venv/bin/pip install -r requirements_test.txt
-.venv/bin/pytest
+.venv/bin/pip install --no-deps pytest-homeassistant-custom-component==0.13.375
+.venv/bin/python tests/run.py
 ```
 
 To add a language, copy `translations/en.json` to a file named after the language code and translate the texts.
