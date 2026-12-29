@@ -52,7 +52,7 @@ Do panelu Energie přidejte **Spotřeba kompresoru** a **Spotřeba elektrického
 
 ## Jak často se data čtou
 
-Bosch povoluje 1 000 požadavků denně na bránu, společně pro všechny vaše API klíče. Integrace čte provozní hodnoty každých 5 minut a počitadla každou hodinu, celkem asi 600 požadavků denně. Když zapnete hodně entit, čte méně často, aby limit nepřekročila.
+Bosch povoluje 1 000 požadavků denně na bránu, společně pro všechny vaše API klíče. Integrace čte provozní hodnoty každých 5 minut a počitadla vždy ve 25. a 55. minutě každé hodiny, celkem asi 625 požadavků denně. Druhé čtení je krátce předtím, než Home Assistant uzavře hodinové statistiky, aby byly přesné. Když zapnete hodně entit, čte méně často, aby limit nepřekročila.
 
 ## Známá omezení
 

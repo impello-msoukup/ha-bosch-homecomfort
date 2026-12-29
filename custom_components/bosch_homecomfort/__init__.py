@@ -10,7 +10,6 @@ from .api import BoschApiError, BoschAuthError, BoschHomeComfortClient
 from .binary_sensor import BINARY_SENSORS
 from .const import (
     CONF_GATEWAY_ID,
-    COUNTER_INTERVAL,
     DOMAIN,
     OPERATING_DAILY_BUDGET,
     OPERATING_INTERVAL,
@@ -18,6 +17,7 @@ from .const import (
 from .coordinator import (
     BoschConfigEntry,
     BoschCoordinator,
+    BoschCounterCoordinator,
     BoschData,
     async_read_installation,
 )
@@ -57,13 +57,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: BoschConfigEntry) -> boo
         OPERATING_INTERVAL,
         OPERATING_DAILY_BUDGET,
     )
-    counters = BoschCoordinator(
+    counters = BoschCounterCoordinator(
         hass,
         entry,
         client,
-        "counters",
         resource_paths(descriptions, installation, counters=True),
-        COUNTER_INTERVAL,
     )
     await operating.async_config_entry_first_refresh()
     await counters.async_config_entry_first_refresh()
