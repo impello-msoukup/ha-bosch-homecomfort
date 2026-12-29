@@ -11,6 +11,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 
 from .api import (
     BoschApiError,
@@ -20,7 +21,7 @@ from .api import (
     Resource,
     batch_count,
 )
-from .const import CONF_GATEWAY_ID, DOMAIN
+from .const import CONF_GATEWAY_ID, COUNTER_MINUTES, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -55,7 +56,7 @@ class BoschData:
     installation: Installation
     device_id: str
     operating: BoschCoordinator
-    counters: BoschCoordinator
+    counters: BoschCounterCoordinator
 
 
 class BoschCoordinator(DataUpdateCoordinator[dict[str, Resource]]):
@@ -145,6 +146,48 @@ class BoschCoordinator(DataUpdateCoordinator[dict[str, Resource]]):
             return
         seconds = batch_count(resources) * _SECONDS_PER_DAY / self._daily_budget
         self.update_interval = max(self._base_interval, timedelta(seconds=seconds))
+
+
+class BoschCounterCoordinator(BoschCoordinator):
+    """Read the counters at fixed minutes of every hour."""
+
+    def __init__(
+        self,
+        hass: HomeAssistant,
+        entry: BoschConfigEntry,
+        client: BoschHomeComfortClient,
+        paths: Iterable[str],
+    ) -> None:
+        """Initialize the coordinator."""
+        super().__init__(
+            hass, entry, client, "counters", paths, _until_next_counter_read()
+        )
+
+    @override
+    async def _async_update_data(self) -> dict[str, Resource]:
+        """Read the counters and aim for the next fixed time."""
+        try:
+            return await super()._async_update_data()
+        finally:
+            # Also after a failure, and after a refresh at any other time.
+            self.update_interval = _until_next_counter_read()
+
+
+def _until_next_counter_read() -> timedelta:
+    """Return the time left until the counters are due.
+
+    Statistics are cut at full hours of UTC, so that is the clock that counts.
+    """
+    now = dt_util.utcnow()
+    # The coordinator can fire up to a second early. Without the extra second it
+    # would then read twice.
+    hour = now.replace(minute=0, second=1, microsecond=0)
+    minutes = (*COUNTER_MINUTES, COUNTER_MINUTES[0] + 60)
+    return next(
+        due - now
+        for due in (hour + timedelta(minutes=minute) for minute in minutes)
+        if due - now > timedelta(seconds=1)
+    )
 
 
 async def async_read_installation(

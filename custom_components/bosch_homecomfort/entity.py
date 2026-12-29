@@ -29,7 +29,7 @@ class BoschEntityDescription(EntityDescription):
     # "{id}" stands for the circuit, for example hc1.
     path: str
     part: Part = Part.SYSTEM
-    # Counters change slowly and are read once an hour.
+    # Counters change slowly and are read at fixed times.
     counter: bool = False
     # Whether the resource holds the value. By default it does.
     exists_fn: Callable[[Resource], bool] = lambda resource: True

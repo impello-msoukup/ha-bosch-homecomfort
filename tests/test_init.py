@@ -1,6 +1,6 @@
 """Tests for setup, reading and the entities."""
 
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 
 from freezegun.api import FrozenDateTimeFactory
 import pytest
@@ -157,6 +157,7 @@ async def test_request_budget(
     freezer: FrozenDateTimeFactory,
 ) -> None:
     """A day of normal operation stays well below the limit of 1000 requests."""
+    freezer.move_to("2026-12-29 10:07:00+00:00")
     await _setup(hass, entry)
     assert len(api.queries) <= 6
     api.queries.clear()
@@ -175,6 +176,57 @@ async def test_request_budget(
         assert operating.update_interval >= timedelta(seconds=minimum)
         requests = 86400 / operating.update_interval.total_seconds()
         assert requests * -(-resources // 10) <= 881
+
+
+async def test_counter_times(
+    hass: HomeAssistant,
+    api: FakeApi,
+    entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """Counters are read at :25 and :55, whenever the entry was set up."""
+    start = datetime(2026, 12, 29, 10, 7, 30, tzinfo=UTC)
+    freezer.move_to(start)
+    await _setup(hass, entry)
+    assert any(COMPRESSOR in query for query in api.queries)
+    api.queries.clear()
+
+    read_at = []
+    now = start
+    while now < start + timedelta(days=1):
+        now += timedelta(seconds=10)
+        before = len(api.queries)
+        freezer.move_to(now)
+        async_fire_time_changed(hass)
+        await hass.async_block_till_done(wait_background_tasks=True)
+        if any(COMPRESSOR in query for query in api.queries[before:]):
+            read_at.append((now.hour, now.minute))
+    hours = [hour % 24 for hour in range(10, 34)]
+    assert read_at == [(hour, minute) for hour in hours for minute in (25, 55)]
+    # 288 readings of operating values, two requests each, and 48 of counters.
+    assert 620 <= len(api.queries) <= 624
+
+
+async def test_counters_after_problems(
+    hass: HomeAssistant,
+    api: FakeApi,
+    entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """A failed or an extra reading does not move the fixed times."""
+    freezer.move_to("2026-12-29 10:07:00+00:00")
+    await _setup(hass, entry)
+    counters = entry.runtime_data.counters
+    api.status = 503
+    await _advance(hass, freezer, minutes=18)
+    assert not counters.last_update_success
+    assert timedelta(minutes=29) < counters.update_interval < timedelta(minutes=30)
+    api.status = 200
+    await _advance(hass, freezer, minutes=30)
+    assert counters.last_update_success
+    freezer.move_to("2026-12-29 11:10:00+00:00")
+    await counters.async_refresh()
+    assert counters.update_interval == timedelta(minutes=15, seconds=1)
 
 
 @pytest.mark.parametrize("status", [500, 503, 504])
@@ -202,6 +254,8 @@ async def test_rate_limit(
     freezer: FrozenDateTimeFactory,
 ) -> None:
     """After a rate limit the next request waits as long as the API asks."""
+    # Away from the fixed times of the counters, which are read separately.
+    freezer.move_to("2026-12-29 10:00:00+00:00")
     await _setup(hass, entry)
     api.status = 429
     api.headers = {"Retry-After": "3600"}

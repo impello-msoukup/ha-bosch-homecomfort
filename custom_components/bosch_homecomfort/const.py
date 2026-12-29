@@ -13,7 +13,9 @@ API_KEYS_URL = "https://developer.bosch-homecomfortgroup.com/console/api-keys/"
 SUPPORTED_GATEWAY_TYPES = ("k30", "k40")
 
 OPERATING_INTERVAL = timedelta(minutes=5)
-COUNTER_INTERVAL = timedelta(hours=1)
+# Home Assistant closes its statistics every hour, so the counters are read
+# shortly before that, and once more halfway through.
+COUNTER_MINUTES = (25, 55)
 
 # The API allows 1000 requests per gateway and day. Operating values may use
 # this many of them; the rest is left for counters, restarts and other clients.
