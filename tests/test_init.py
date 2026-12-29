@@ -254,6 +254,8 @@ async def test_rate_limit(
     freezer: FrozenDateTimeFactory,
 ) -> None:
     """After a rate limit the next request waits as long as the API asks."""
+    # Away from the fixed times of the counters, which are read separately.
+    freezer.move_to("2026-12-29 10:00:00+00:00")
     await _setup(hass, entry)
     api.status = 429
     api.headers = {"Retry-After": "3600"}
