@@ -52,7 +52,7 @@ For the Energy dashboard, add **Compressor energy** and **Electric heater energy
 
 ## How often data is read
 
-Bosch allows 1,000 requests per gateway and day, shared by all your API keys. The integration reads operating values every 5 minutes and counters at 25 and 55 minutes past every hour, about 625 requests a day. The second time is shortly before Home Assistant closes its hourly statistics, so they stay accurate. If you enable many entities, it reads less often to stay within the limit.
+Bosch allows 1,000 requests per gateway and day, shared by all your API keys. The integration reads operating values every 5 minutes and counters at 25 and 55 minutes past every hour, about 625 requests a day. The second time is shortly before Home Assistant closes its hourly statistics, so they stay accurate. If reading the counters fails, it is repeated up to two times, one minute apart. If you enable many entities, it reads less often to stay within the limit.
 
 ## Known limitations
 

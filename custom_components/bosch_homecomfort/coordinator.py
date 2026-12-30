@@ -21,7 +21,13 @@ from .api import (
     Resource,
     batch_count,
 )
-from .const import CONF_GATEWAY_ID, COUNTER_MINUTES, DOMAIN
+from .const import (
+    CONF_GATEWAY_ID,
+    COUNTER_MINUTES,
+    COUNTER_RETRIES,
+    COUNTER_RETRY_INTERVAL,
+    DOMAIN,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -162,15 +168,23 @@ class BoschCounterCoordinator(BoschCoordinator):
         super().__init__(
             hass, entry, client, "counters", paths, _until_next_counter_read()
         )
+        self._retries = 0
 
     @override
     async def _async_update_data(self) -> dict[str, Resource]:
         """Read the counters and aim for the next fixed time."""
+        retry = False
         try:
             return await super()._async_update_data()
+        except UpdateFailed as err:
+            # After a rate limit the API says itself when to come back.
+            retry = err.retry_after is None and self._retries < COUNTER_RETRIES
+            raise
         finally:
-            # Also after a failure, and after a refresh at any other time.
-            self.update_interval = _until_next_counter_read()
+            self._retries = self._retries + 1 if retry else 0
+            self.update_interval = (
+                COUNTER_RETRY_INTERVAL if retry else _until_next_counter_read()
+            )
 
 
 def _until_next_counter_read() -> timedelta:
