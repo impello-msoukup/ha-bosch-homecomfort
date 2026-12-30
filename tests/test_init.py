@@ -220,13 +220,60 @@ async def test_counters_after_problems(
     api.status = 503
     await _advance(hass, freezer, minutes=18)
     assert not counters.last_update_success
-    assert timedelta(minutes=29) < counters.update_interval < timedelta(minutes=30)
+    # Two more attempts, then the next fixed time.
+    for _ in range(2):
+        assert counters.update_interval == timedelta(minutes=1)
+        await _advance(hass, freezer, minutes=1)
+    assert not counters.last_update_success
+    assert timedelta(minutes=27) < counters.update_interval < timedelta(minutes=28)
     api.status = 200
-    await _advance(hass, freezer, minutes=30)
+    await _advance(hass, freezer, minutes=28)
     assert counters.last_update_success
     freezer.move_to("2026-12-29 11:10:00+00:00")
     await counters.async_refresh()
     assert counters.update_interval == timedelta(minutes=15, seconds=1)
+
+
+async def test_counter_retry_before_full_hour(
+    hass: HomeAssistant,
+    api: FakeApi,
+    entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """A short outage at :55 is over in time for the hourly statistics."""
+    freezer.move_to("2026-12-29 10:54:00+00:00")
+    await _setup(hass, entry)
+    api.status = 504
+    await _advance(hass, freezer, minutes=1)
+    assert _state(hass, "compressor_energy") == "unavailable"
+    api.status = 200
+    await _advance(hass, freezer, minutes=1)
+    assert _state(hass, "compressor_energy") == "19072"
+    # The next outage gets all its attempts again.
+    counters = entry.runtime_data.counters
+    assert timedelta(minutes=28) < counters.update_interval < timedelta(minutes=29)
+    assert counters._retries == 0
+
+
+async def test_counter_rate_limit(
+    hass: HomeAssistant,
+    api: FakeApi,
+    entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """A rate limit is not answered with quick attempts."""
+    freezer.move_to("2026-12-29 10:54:00+00:00")
+    await _setup(hass, entry)
+    api.status = 429
+    api.headers = {"Retry-After": "600"}
+    await _advance(hass, freezer, minutes=1)
+    api.status = 200
+    api.headers = {}
+    api.queries.clear()
+    await _advance(hass, freezer, minutes=8)
+    assert not any(COMPRESSOR in query for query in api.queries)
+    await _advance(hass, freezer, minutes=2)
+    assert any(COMPRESSOR in query for query in api.queries)
 
 
 @pytest.mark.parametrize("status", [500, 503, 504])
